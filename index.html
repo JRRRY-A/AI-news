@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AI早报 · 2026.03.04</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:     #07070c;
+    --card:   #0b0b14;
+    --border: #181828;
+    --text:   #e4e4f0;
+    --muted:  #585876;
+    --dim:    #28283c;
+
+    --teal:   #00c9aa;
+    --indigo: #6677ff;
+    --rose:   #ff4466;
+    --amber:  #ffaa22;
+    --mint:   #22ddaa;
+    --sky:    #33bbff;
+    --plum:   #cc77ff;
+    --coral:  #ff6655;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:'Noto Sans SC',-apple-system,sans-serif; overflow-x:hidden; }
+
+  /* ── PROGRESS ── */
+  #prog { position:fixed; top:0; left:0; z-index:999; height:2px; width:0; background:linear-gradient(90deg,var(--teal),var(--indigo)); transition:width .1s; }
+
+  /* ── NAV ── */
+  nav {
+    position:sticky; top:0; z-index:100;
+    background:rgba(7,7,12,0.9); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(0,201,170,0.1);
+    padding:11px 20px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-left { display:flex; align-items:center; gap:10px; }
+  .nav-dot { width:7px; height:7px; border-radius:50%; background:var(--teal); animation:blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.25;transform:scale(0.6)} }
+  .nav-brand { font-family:'Noto Serif SC',serif; font-size:15px; font-weight:900; }
+  .nav-brand em { font-style:normal; background:linear-gradient(120deg,var(--teal),var(--indigo)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .nav-date { font-size:10px; color:var(--dim); letter-spacing:.1em; }
+
+  /* ── REVEAL ── */
+  .rev { opacity:0; transform:translateY(24px); transition:opacity .5s ease,transform .5s ease; }
+  .rev.in { opacity:1; transform:translateY(0); }
+
+  /* ── PAGE ── */
+  .page { max-width:480px; margin:0 auto; padding-bottom:72px; }
+
+  /* ══ HERO ══ */
+  .hero {
+    min-height:100svh; padding:0 22px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; top:-80px; right:-60px;
+    width:65vw; height:65vw; max-width:320px; max-height:320px;
+    background:radial-gradient(circle,rgba(0,201,170,0.18) 0%,transparent 65%);
+    pointer-events:none;
+  }
+  .hero::after {
+    content:''; position:absolute; bottom:-40px; left:-60px;
+    width:55vw; height:55vw; max-width:280px; max-height:280px;
+    background:radial-gradient(circle,rgba(102,119,255,0.14) 0%,transparent 65%);
+    pointer-events:none;
+  }
+  .hero-top { padding-top:24px; position:relative; z-index:1; }
+  .live-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(0,201,170,0.09); border:1px solid rgba(0,201,170,0.28);
+    color:var(--teal); font-size:10px; font-weight:700; letter-spacing:.2em;
+    padding:7px 14px; border-radius:100px;
+  }
+  .live-badge span { width:6px; height:6px; border-radius:50%; background:var(--teal); animation:blink 1.5s infinite; }
+
+  .hero-mid { position:relative; z-index:1; }
+  .h-date { font-size:11px; color:var(--dim); letter-spacing:.18em; margin-bottom:12px; margin-top:38px; }
+  .h-title { font-family:'Noto Serif SC',serif; font-size:clamp(52px,14vw,68px); font-weight:900; line-height:1.02; letter-spacing:-.02em; }
+  .h-title em { font-style:normal; background:linear-gradient(120deg,var(--teal),var(--indigo)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .h-sub { margin-top:16px; font-size:13.5px; color:var(--muted); line-height:1.85; font-weight:300; }
+  .h-sub strong { color:#7a7a9a; font-weight:500; }
+  .h-alert {
+    margin-top:20px; background:rgba(0,201,170,0.06);
+    border:1px solid rgba(0,201,170,0.2); border-radius:13px;
+    padding:13px 15px; display:flex; gap:10px; align-items:flex-start;
+  }
+  .h-alert-icon { font-size:19px; flex-shrink:0; margin-top:1px; }
+  .h-alert-text { font-size:12px; color:#337766; line-height:1.65; font-weight:500; }
+
+  .hero-bot { position:relative; z-index:1; padding-bottom:28px; display:flex; justify-content:space-between; align-items:flex-end; }
+  .h-count { font-family:'Noto Serif SC',serif; font-size:72px; font-weight:900; color:transparent; -webkit-text-stroke:1px #181828; line-height:1; }
+  .h-meta { text-align:right; }
+  .h-meta p { font-size:10px; color:#202030; letter-spacing:.1em; line-height:2.2; }
+  .scroll-tip { position:absolute; left:50%; bottom:8px; transform:translateX(-50%); text-align:center; }
+  .scroll-tip p { font-size:9px; color:#222234; letter-spacing:.1em; margin-bottom:5px; }
+  .arr { width:18px; height:18px; border-right:1.5px solid #1e1e34; border-bottom:1.5px solid #1e1e34; transform:rotate(45deg); margin:0 auto; animation:bob 2s infinite; }
+  @keyframes bob { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(4px)} }
+
+  /* ══ SECTION DIVIDER ══ */
+  .sec {
+    display:flex; align-items:center; gap:12px;
+    padding:0 22px; margin:32px 0 14px;
+  }
+  .sec-line { flex:1; height:1px; background:#141424; }
+  .sec-txt { font-size:10px; color:#303048; letter-spacing:.16em; font-weight:700; white-space:nowrap; }
+
+  /* ══ CARD ══ */
+  .card { margin:0 14px 14px; background:var(--card); border:1px solid var(--border); border-radius:22px; overflow:hidden; }
+  .card-top { padding:22px 22px 16px; border-bottom:1px solid #111120; display:flex; gap:13px; align-items:flex-start; }
+  .c-ico { width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:19px; flex-shrink:0; margin-top:2px; }
+  .c-meta { flex:1; min-width:0; }
+  .c-cat { font-size:10px; font-weight:700; letter-spacing:.13em; margin-bottom:6px; }
+  .c-ttl { font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:var(--text); line-height:1.48; }
+  .card-body { padding:18px 22px 24px; }
+  .c-lead { font-size:13px; color:var(--muted); line-height:1.95; font-weight:300; }
+  .c-box { margin-top:14px; padding:13px 14px 13px 17px; border-radius:11px; font-size:12.5px; font-weight:500; line-height:1.7; }
+  .c-tags { margin-top:12px; display:flex; flex-wrap:wrap; gap:7px; }
+  .c-tag { font-size:11px; font-weight:700; padding:4px 11px; border-radius:100px; }
+
+  /* theme colours */
+  .th-teal   .c-ico{background:rgba(0,201,170,.12);}   .th-teal   .c-cat{color:var(--teal);}   .th-teal   .c-box{background:rgba(0,201,170,.07);  border-left:3px solid var(--teal);   color:#77ddcc;} .th-teal   .c-tag{background:rgba(0,201,170,.1);  color:#22ccaa;}
+  .th-indigo .c-ico{background:rgba(102,119,255,.12);}  .th-indigo .c-cat{color:var(--indigo);}  .th-indigo .c-box{background:rgba(102,119,255,.07); border-left:3px solid var(--indigo); color:#aabbff;} .th-indigo .c-tag{background:rgba(102,119,255,.1); color:#8899ff;}
+  .th-rose   .c-ico{background:rgba(255,68,102,.12);}   .th-rose   .c-cat{color:var(--rose);}    .th-rose   .c-box{background:rgba(255,68,102,.07);  border-left:3px solid var(--rose);   color:#ff99aa;} .th-rose   .c-tag{background:rgba(255,68,102,.1);  color:#ff6688;}
+  .th-amber  .c-ico{background:rgba(255,170,34,.12);}   .th-amber  .c-cat{color:var(--amber);}   .th-amber  .c-box{background:rgba(255,170,34,.07);  border-left:3px solid var(--amber);  color:#ffdd88;} .th-amber  .c-tag{background:rgba(255,170,34,.1);  color:#ffcc44;}
+  .th-sky    .c-ico{background:rgba(51,187,255,.12);}   .th-sky    .c-cat{color:var(--sky);}     .th-sky    .c-box{background:rgba(51,187,255,.07);   border-left:3px solid var(--sky);    color:#88ddff;} .th-sky    .c-tag{background:rgba(51,187,255,.1);   color:#55ccff;}
+  .th-plum   .c-ico{background:rgba(204,119,255,.12);}  .th-plum   .c-cat{color:var(--plum);}    .th-plum   .c-box{background:rgba(204,119,255,.07);  border-left:3px solid var(--plum);   color:#ddaaff;} .th-plum   .c-tag{background:rgba(204,119,255,.1);  color:#cc88ff;}
+  .th-coral  .c-ico{background:rgba(255,102,85,.12);}   .th-coral  .c-cat{color:var(--coral);}   .th-coral  .c-box{background:rgba(255,102,85,.07);   border-left:3px solid var(--coral);  color:#ffaa99;} .th-coral  .c-tag{background:rgba(255,102,85,.1);   color:#ff8877;}
+
+  /* ══ ROUNDUP ══ */
+  .roundup { margin:0 14px 14px; background:var(--card); border:1px solid var(--border); border-radius:22px; padding:24px 22px; }
+  .rup-head { font-size:10px; font-weight:700; letter-spacing:.15em; color:#242438; margin-bottom:18px; }
+  .rr { display:flex; gap:12px; padding:14px 0; border-bottom:1px solid #111120; }
+  .rr:last-child { border-bottom:none; padding-bottom:0; }
+  .rr-n { font-family:'Noto Serif SC',serif; font-size:12px; font-weight:700; color:#202034; width:18px; flex-shrink:0; padding-top:2px; }
+  .rr-b { flex:1; }
+  .rr-lbl { font-size:10px; font-weight:700; letter-spacing:.1em; margin-bottom:5px; }
+  .rr-txt { font-size:12.5px; color:var(--muted); line-height:1.75; font-weight:300; }
+  .rr-badge { display:inline-block; font-size:10px; font-weight:700; padding:3px 10px; border-radius:100px; margin-top:7px; }
+
+  /* ══ TREND ══ */
+  .trend {
+    margin:0 14px 14px;
+    background:linear-gradient(155deg,#07070e,#0a0614);
+    border:1px solid #1a1234;
+    border-radius:22px; padding:28px 22px 32px;
+    position:relative; overflow:hidden;
+  }
+  .trend::before { content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:300px; height:300px; background:radial-gradient(circle,rgba(0,201,170,0.06) 0%,transparent 65%); }
+  .tr-head { font-size:10px; letter-spacing:.2em; color:var(--teal); font-weight:700; margin-bottom:18px; }
+  .tr-quote { font-family:'Noto Serif SC',serif; font-size:16px; font-weight:700; color:#ccc; line-height:1.72; margin-bottom:22px; position:relative; z-index:1; }
+  .tr-quote em { font-style:normal; background:linear-gradient(120deg,var(--teal),var(--indigo)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .signals { display:flex; flex-direction:column; gap:10px; position:relative; z-index:1; }
+  .sig { display:flex; gap:11px; background:rgba(255,255,255,0.02); border:1px solid #141428; border-radius:12px; padding:13px 14px; }
+  .sig-ico { font-size:15px; flex-shrink:0; margin-top:1px; }
+  .sig-txt { font-size:12.5px; color:#4a4a6a; line-height:1.72; font-weight:300; }
+  .sig-txt strong { color:#8080a8; font-weight:600; }
+
+  /* ══ DOTS ══ */
+  .dots { text-align:center; color:#1e1e34; font-size:15px; letter-spacing:6px; padding:2px 0; }
+
+  /* ══ TAIL ══ */
+  .tail {
+    margin:28px 14px 0;
+    background:var(--bg); border:1px solid #181828;
+    border-radius:22px; padding:34px 22px 30px;
+    text-align:center; position:relative; overflow:hidden;
+  }
+  .tail::before { content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:260px; height:260px; background:radial-gradient(circle,rgba(0,201,170,0.05) 0%,transparent 70%); }
+  .tail-q { font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:#ccc; line-height:1.75; margin-bottom:22px; position:relative; z-index:1; }
+  .tail-q span { background:linear-gradient(120deg,var(--teal),var(--indigo)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .tail-tags { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; position:relative; z-index:1; }
+  .tail-tag { font-size:11px; color:#32324c; background:#0e0e1c; border:1px solid #1c1c30; padding:4px 12px; border-radius:100px; }
+  .tail-handle { margin-top:18px; font-size:10px; color:#22223a; letter-spacing:.14em; position:relative; z-index:1; }
+
+  /* ══ SHARE ══ */
+  .share { margin:22px 14px 0; background:rgba(0,201,170,0.05); border:1px dashed rgba(0,201,170,0.18); border-radius:13px; padding:15px 18px; text-align:center; }
+  .share p { font-size:12px; color:#2a5548; line-height:1.65; }
+  .share strong { color:#3a7766; }
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<div class="page">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-left">
+      <div class="nav-dot"></div>
+      <span class="nav-brand"><em>AI</em> 早报</span>
+    </div>
+    <span class="nav-date">2026 · 03 · 04</span>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="hero-top rev"><div class="live-badge"><span></span> LIVE · 2026.03.04</div></div>
+
+    <div class="hero-mid rev" style="transition-delay:.1s">
+      <div class="h-date">2026 · 03 · 04 &nbsp;|&nbsp; 星期三 &nbsp;|&nbsp; AI早报</div>
+      <div class="h-title"><em>AI</em><br>早报</div>
+      <div class="h-sub">今日 <strong>6条重磅新闻</strong><br>DeepSeek V4 即将引爆 · 伦敦史上最大反AI游行<br>苹果牵手 Google · 世界在重新站队 🌍</div>
+      <div class="h-alert">
+        <div class="h-alert-icon">⚡</div>
+        <div class="h-alert-text">DeepSeek V4 多模态版本本周即将发布<br>MCP 协议成为全球 AI 新基础设施标准</div>
+      </div>
+    </div>
+
+    <div class="hero-bot rev" style="transition-delay:.2s">
+      <div class="h-count">06</div>
+      <div class="h-meta"><p>TODAY'S</p><p>AI DIGEST</p><p>──────</p><p>04 · MAR · 2026</p></div>
+    </div>
+    <div class="scroll-tip"><p>SCROLL</p><div class="arr"></div></div>
+  </section>
+
+  <!-- ══ 01 DEEPSEEK ══ -->
+  <div class="sec rev"><div class="sec-line"></div><div class="sec-txt">🚀 本周最大炸弹</div><div class="sec-line"></div></div>
+
+  <div class="card th-teal rev">
+    <div class="card-top">
+      <div class="c-ico">🧠</div>
+      <div class="c-meta">
+        <div class="c-cat">DEEPSEEK · V4 多模态版本</div>
+        <div class="c-ttl">DeepSeek V4 本周即将发布<br>多模态旗舰 · 中国两会前战略窗口</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="c-lead">据 MIT Technology Review 最新报道，DeepSeek V4 多模态版本将于本周正式发布，时间点恰好选在中国全国两会开幕前夕。V4 将突破纯文本框架，全面支持图像、视频等多模态理解能力，被视为 DeepSeek 对标 GPT-4o 的关键一战。</div>
+      <div class="c-box">🔥 继 DeepSeek R1 以"用十分之一的成本复现 OpenAI 推理能力"震惊全球后，V4 多模态版本被认为将再次重塑市场格局。国产开源模型的迭代速度已超过多数人预期。</div>
+      <div class="c-tags">
+        <div class="c-tag">本周发布</div><div class="c-tag">多模态旗舰</div><div class="c-tag">两会战略窗口</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 02 APPLE x GOOGLE ══ -->
+  <div class="sec rev"><div class="sec-line"></div><div class="sec-txt">📱 科技巨头动向</div><div class="sec-line"></div></div>
+
+  <div class="card th-sky rev">
+    <div class="card-top">
+      <div class="c-ico">🍎</div>
+      <div class="c-meta">
+        <div class="c-cat">APPLE × GOOGLE · 史上最强联手</div>
+        <div class="c-ttl">苹果联手 Google Gemini<br>1.2 万亿参数模型驱动 iOS 26.4</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="c-lead">最新消息：苹果将在 iOS 26.4 中采用 Google 1.2 万亿参数的 Gemini 模型为其 AI 功能提供动力，运行于苹果 Private Cloud Compute 上以确保隐私安全。更新计划与 iOS 26.4 同步，预计 3 月内推送。</div>
+      <div class="c-box">💡 这是继 ChatGPT 合作之后苹果在 AI 上最激进的一步。苹果 CEO 目前已将 OpenAI 视为苹果"终极竞争对手"并宣布"红色警戒"，但同时不得不依赖 Google 的模型能力——科技竞争的复杂性令人深思。</div>
+      <div class="c-tags">
+        <div class="c-tag">1.2万亿参数</div><div class="c-tag">iOS 26.4</div><div class="c-tag">3月推送</div><div class="c-tag">隐私云端运行</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 03 MCP ══ -->
+  <div class="card th-indigo rev">
+    <div class="card-top">
+      <div class="c-ico">🔌</div>
+      <div class="c-meta">
+        <div class="c-cat">MCP 协议 · AI新基础设施</div>
+        <div class="c-ttl">Anthropic MCP 成"AI界的 USB-C"<br>OpenAI · Google · Microsoft 全面跟进</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="c-lead">Anthropic 推出的 Model Context Protocol（MCP）正迅速成为全球标准：OpenAI 和微软已公开拥抱，Anthropic 已将其捐赠给 Linux 基金会的 Agentic AI Foundation，Google 也开始搭建自己的 MCP 托管服务器。</div>
+      <div class="c-box">🔧 MCP 被 TechCrunch 形容为"AI Agent 缺失的连接组织"——就像 USB-C 让任何设备都能互联，MCP 让 AI Agent 能对话数据库、搜索引擎和任意 API。2026 年将是 Agent 工作流真正进入日常实践的元年。</div>
+      <div class="c-tags">
+        <div class="c-tag">全行业采用</div><div class="c-tag">Linux 基金会</div><div class="c-tag">Agent 新标准</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 04 ANTI-AI PROTEST ══ -->
+  <div class="sec rev"><div class="sec-line"></div><div class="sec-txt">🌍 社会思潮</div><div class="sec-line"></div></div>
+
+  <div class="card th-rose rev">
+    <div class="card-top">
+      <div class="c-ico">✊</div>
+      <div class="c-meta">
+        <div class="c-cat">伦敦 · 史上最大反AI游行</div>
+        <div class="c-ttl">数百人冲进科技中心区喊"拔插头"<br>OpenAI · Meta · Google 伦敦总部门口对峙</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="c-lead">2月28日，伦敦 King's Cross 科技园区爆发史上最大规模反AI游行。数百名抗议者途经 OpenAI、Meta、Google DeepMind 英国总部，高喊"Pull the Plug（拔插头）""Stop the Slop（停止垃圾内容）"。组织方包括 Pause AI 和 Pull the Plug 两大团体。</div>
+      <div class="c-box">🤔 在美国政府强迫 Anthropic 为军事目的开放 AI 的一周后，这场游行的氛围已不再像过去那么"遥远"。抗议者的关切涵盖深度伪造、自主武器到人类存续——AI 的伦理边界问题正在从学术讨论变成街头政治。</div>
+      <div class="c-tags">
+        <div class="c-tag">伦敦史上最大</div><div class="c-tag">Pause AI</div><div class="c-tag">AI伦理政治化</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 05 WORLD MODELS ══ -->
+  <div class="sec rev"><div class="sec-line"></div><div class="sec-txt">🔬 技术前沿</div><div class="sec-line"></div></div>
+
+  <div class="card th-plum rev">
+    <div class="card-top">
+      <div class="c-ico">🌐</div>
+      <div class="c-meta">
+        <div class="c-cat">世界模型 · 2026年最热赛道</div>
+        <div class="c-ttl">LeCun 离开 Meta 创业 · 估值 50 亿美元<br>Fei-Fei Li、Runway 相继入局世界模型</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="c-lead">LeCun 离开 Meta 自立门户，其世界模型实验室估值已达 50 亿美元。Fei-Fei Li 的 World Labs 推出首个商业世界模型 Marble，Runway 发布 GWM-1，DeepMind 持续迭代 Genie 系列。2026 年，世界模型从研究走向游戏和机器人产品化。</div>
+      <div class="c-box">🎮 PitchBook 预测：世界模型在游戏领域的市场将从 2022-2025 年的 12 亿美元增长至 2030 年的 2760 亿美元。AI 下一个十年级别的突破，可能不再是 LLM 形态。</div>
+      <div class="c-tags">
+        <div class="c-tag">LeCun 离职创业</div><div class="c-tag">估值$50亿</div><div class="c-tag">游戏 × 机器人</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 06 OPENAI REVENUE ══ -->
+  <div class="sec rev"><div class="sec-line"></div><div class="sec-txt">💰 商业化竞赛</div><div class="sec-line"></div></div>
+
+  <div class="card th-amber rev">
+    <div class="card-top">
+      <div class="c-ico">📊</div>
+      <div class="c-meta">
+        <div class="c-cat">OpenAI × Anthropic · 2026营收赛跑</div>
+        <div class="c-ttl">OpenAI 目标 $300亿 · Anthropic 目标 $150亿<br>AI 商业化正式进入"万亿美元赛道"</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="c-lead">据预测，OpenAI 2026 年营收目标约 300 亿美元（是 2025 年约 130 亿美元的 2.3 倍），Anthropic 目标 150 亿美元（2025 年约 47 亿美元）。广泛应用AI的企业利润率比未应用者高近 4 个百分点，AI 商业价值已从预测变为现实。</div>
+      <div class="c-box">💡 普华永道 CEO 调查显示：同时在成本控制和收入增长上取得成效的企业，嵌入 AI 的可能性是其他企业的 2-3 倍。2026 年是企业厘清 AI 计划、落地规模化的关键年。</div>
+      <div class="c-tags">
+        <div class="c-tag">OpenAI 目标$300亿</div><div class="c-tag">Anthropic $150亿</div><div class="c-tag">商业化元年</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TREND ══ -->
+  <div class="sec rev"><div class="sec-line"></div><div class="sec-txt">🔮 今日趋势洞察</div><div class="sec-line"></div></div>
+
+  <div class="trend rev">
+    <div class="tr-head">TODAY'S CORE INSIGHT · 2026.03.04</div>
+    <div class="tr-quote">
+      AI 正在从<em>「炒作」</em>走向<em>「务实」</em>——<br>
+      技术在加速，争议在升温，<br>
+      而真正的战场，是<em>谁来定义它的边界</em>。
+    </div>
+    <div class="signals">
+      <div class="sig">
+        <div class="sig-ico">🇨🇳</div>
+        <div class="sig-txt"><strong>中国开源模型节奏越来越快</strong>——DeepSeek V4 本周发布，国产模型从"追赶"到"定义速度"，西方主流应用悄悄跑在中国开源模型上。</div>
+      </div>
+      <div class="sig">
+        <div class="sig-ico">🔌</div>
+        <div class="sig-txt"><strong>MCP 协议正在成为 AI 的 TCP/IP</strong>——就像互联网的底层协议，谁主导了 Agent 的通信标准，谁就掌握了下一代 AI 生态的入口。</div>
+      </div>
+      <div class="sig">
+        <div class="sig-ico">✊</div>
+        <div class="sig-txt"><strong>AI 的伦理争议正从网络走向街头</strong>——伦敦游行是信号：未来 AI 公司不只要说服投资人，还要说服普通公众。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAIL ══ -->
+  <div class="tail rev">
+    <div class="tail-q">谁来定义 AI 的边界<br><span>技术、政府，还是街头的人群？</span></div>
+    <div class="tail-tags">
+      <div class="tail-tag">#AI早报</div>
+      <div class="tail-tag">#DeepSeek</div>
+      <div class="tail-tag">#苹果Gemini</div>
+      <div class="tail-tag">#MCP协议</div>
+      <div class="tail-tag">#世界模型</div>
+      <div class="tail-tag">#反AI游行</div>
+      <div class="tail-tag">#大模型</div>
+    </div>
+    <div class="tail-handle">📖 AI早报 · 每日更新 · 保持清醒</div>
+  </div>
+
+  <div class="share rev">
+    <p>👆 长按右上角 · 发送给朋友 / 分享到朋友圈<br><strong>每天一条 AI 早报 · 保持清醒</strong></p>
+  </div>
+
+</div>
+
+<script>
+  // progress bar
+  const bar = document.getElementById('prog');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.width = Math.min(h.scrollTop / (h.scrollHeight - h.clientHeight) * 100, 100) + '%';
+  }, { passive: true });
+
+  // reveal on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.rev').forEach((el, i) => {
+    if (!el.style.transitionDelay) el.style.transitionDelay = (i % 4 * 0.07) + 's';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
